@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta name="description" content="Веб-интерфейс для расчёта сметы небольшого проекта." />
+    <title>Смета проекта</title>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Смета проекта — главная">
+          <span class="brand-mark">₽</span>
+          <span>Смета<span class="brand-light"> проекта</span></span>
+        </a>
+        <a class="docs-link" href="https://github.com/blatyaga666-arch/lab6-project-estimate" target="_blank" rel="noreferrer">API и документация <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">ПЛАНИРОВАНИЕ БЮДЖЕТА</p>
+        <h1>Соберите смету<br /><span>небольшого проекта</span></h1>
+        <p class="intro-copy">Добавьте работы и материалы, укажите количество и цену. Сервер рассчитает стоимость каждой позиции и общий бюджет.</p>
+      </section>
+
+      <section class="server-card" aria-labelledby="server-heading">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">ПОДКЛЮЧЕНИЕ</p>
+            <h2 id="server-heading">Адрес сервера</h2>
+          </div>
+          <span id="connection-indicator" class="connection-indicator" aria-label="Подключение не проверено"><span></span> Не проверено</span>
+        </div>
+        <form id="server-form" class="server-form">
+          <label class="visually-hidden" for="server-url">Адрес сервера</label>
+          <input id="server-url" name="server-url" type="text" autocomplete="url" placeholder="http://localhost:8001" required />
+          <button class="button button-secondary" type="submit">Сохранить адрес</button>
+        </form>
+        <p class="helper-text">Например, <code>http://localhost:8001</code>. Адрес сохраняется в этом браузере.</p>
+        <p id="server-message" class="inline-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="estimate-card" aria-labelledby="estimate-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">НОВАЯ СМЕТА</p>
+            <h2 id="estimate-heading">Позиции проекта</h2>
+          </div>
+          <span class="step-badge">01 <span>/ 02</span></span>
+        </div>
+
+        <form id="estimate-form">
+          <label class="field-label" for="project-name">Название проекта</label>
+          <input class="text-input project-input" id="project-name" name="project_name" type="text" maxlength="120" placeholder="Например, ремонт комнаты" required />
+
+          <div class="table-heading" aria-hidden="true">
+            <span>РАБОТА ИЛИ МАТЕРИАЛ</span><span>КОЛИЧЕСТВО</span><span>ЦЕНА ЗА ЕД.</span><span></span>
+          </div>
+          <div id="items-list" class="items-list"></div>
+
+          <button id="add-item" class="add-item-button" type="button"><span>＋</span> Добавить позицию</button>
+          <p id="estimate-error" class="error-message" role="alert"></p>
+          <div class="form-footer">
+            <p>Сумма будет рассчитана сервером<br /><span>Денежные значения вводите с точностью до копеек</span></p>
+            <button class="button button-primary" type="submit">Рассчитать смету <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="result-card" class="result-card" aria-labelledby="result-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">РАСЧЁТ ЗАВЕРШЁН</p>
+            <h2 id="result-heading">Итоговая смета</h2>
+          </div>
+          <span class="result-check" aria-hidden="true">✓</span>
+        </div>
+        <p id="result-project" class="result-project"></p>
+        <div id="result-lines" class="result-lines"></div>
+        <div class="total-row"><span>Итого</span><strong id="result-total"></strong></div>
+      </section>
+
+      <footer class="footer"><span>Смета проекта</span><span>Расчёты выполняются вашим API-сервером</span></footer>
+    </main>
+    <template id="item-template">
+      <div class="item-row">
+        <label class="visually-hidden item-name-label">Название позиции</label>
+        <input class="text-input item-name" type="text" maxlength="120" placeholder="Например, материалы" required />
+        <label class="visually-hidden item-quantity-label">Количество</label>
+        <input class="text-input item-quantity" type="number" min="1" step="1" value="1" required />
+        <label class="visually-hidden item-price-label">Цена за единицу</label>
+        <div class="price-input-wrap"><input class="text-input item-price" type="number" min="0" step="0.01" placeholder="0.00" required /><span>₽</span></div>
+        <button class="remove-item" type="button" aria-label="Удалить позицию">×</button>
+      </div>
+    </template>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
